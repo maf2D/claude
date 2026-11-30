@@ -15,15 +15,14 @@ You are the **coordinator**. You read code, write designs and talk with the user
   - **Backend**: one route from top to bottom: controller method, service methods, repository methods, errors, tests.
   - **Frontend**: one user action on a page (open the rename box, see if a slug is free, send the form).
   - A slice keeps its size even when its design is long; a big method gets its own section in the design (see `DESIGN.md`).
-- **Group**: 2–5 slices that together make one piece of logic, backend to frontend. Each group but the last ends with a group polish; the last group, and so a single group, gets only the final polish.
+- **Group**: 2–5 slices that together make one piece of logic, backend to frontend.
 - **Owners**: 2–5 lines under the map saying which side decides each rule and which shared piece does each repeated job. Every design follows them.
 - **Slice map**: the ordered list of slices, one line each: number, kind, title, and for frontend `needs: <backend slice numbers>`; slices sit under their group; the Owners lines follow.
 - **Work folder**: `$TMPDIR/implement-slices-<branch, / as ->/`. Outside the repo, so nothing in it is committed. It holds:
   - `notes.md`, the **notes file**: the Owners lines, then one block per done slice: each new hook, component, helper, type and error as `name · file · one-line job`, and the words the slice uses for its actions.
   - `designs.md`: every approved design, word for word, latest version, in slice order. Polish reads it.
-  - `changelog-<group>.md`: each group polish's change log.
-- **Stop**: you wait for the user's OK. Every design, every built slice and every group polish ends on a stop.
-- **Run ahead**: the user says "do the next 3 without stopping". Only then skip the stops for that many slices: design, build, next. At the end show all their reports together; the user reviews them as one diff, and you stage on the OK. A group polish still stops.
+- **Stop**: you wait for the user's OK. Every design and every built slice ends on a stop.
+- **Run ahead**: the user says "do the next 3 without stopping". Only then skip the stops for that many slices: design, build, next. At the end show all their reports together; the user reviews them as one diff, and you stage on the OK.
 
 ## 1. Branch
 
@@ -55,8 +54,6 @@ Owners: for each rule both sides could work out (a state, a date, an amount, "ca
 Stop. Done when the user approves the map, groups and Owners. Then create the work folder and write the Owners lines into `notes.md`. The map changes later only the same way: you propose the change, the user approves, you update `notes.md`.
 
 ## 3. For each slice
-
-At the first slice of a group, record the **group start**: `git write-tree` prints the tree id of everything staged so far.
 
 ### a. Design
 
@@ -108,29 +105,12 @@ Done when the user approves.
 
 Run `git add -A`, then `git diff --stat`. Tell the user: "Slice <n> staged."
 
-Done when `git diff --stat` prints nothing: the next slice's diff starts empty. The last slice of a group that is not the last group → step 4. The last slice of the last group → step 5. Else design the next slice.
+Done when `git diff --stat` prints nothing: the next slice's diff starts empty. After the last slice → step 4. Else design the next slice.
 
-## 4. Group polish
+## 4. Finish
 
-Run /polish with these options:
+Done with slices when every slice in the map is approved and every acceptance criterion in the spec has code and a passing test.
 
-- spec: the spec or tickets you work from;
-- base: the group start tree;
-- designs: the path of `designs.md`;
-- rounds: 1 architecture, 1 review;
-- full suite: skip;
-- change log out: `changelog-<group>.md` in the work folder.
-
-Show the user its summary. Stop. The user reviews the changes with `git diff`; requested fixes go to a new `general-purpose` sub-agent with the same build rules.
-
-After the OK, bring `notes.md` up to date with the polish items: each rename, each new shared piece, each removed one. Then stage as in step 3d.
-
-Done when `notes.md` matches the code and `git diff --stat` prints nothing. Then the next group.
-
-## 5. Finish
-
-Done with slices when every slice in the map is approved, every group but the last polished, and every acceptance criterion in the spec has code and a passing test.
-
-Then run /polish with: the spec, `designs.md`, and every `changelog-<group>.md` as the starting change log. Other options keep their defaults: the full branch, full rounds, the full suite.
+Then run /polish with: the spec and `designs.md`. Other options keep their defaults: the full branch, full rounds, the full suite.
 
 Leave the work uncommitted, and say so at the end.
