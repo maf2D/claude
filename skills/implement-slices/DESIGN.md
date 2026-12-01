@@ -21,7 +21,7 @@ Frontend adds, before New / changed:
 
 ## Boxes
 
-The entry (controller method, or the component that starts the action) is the top code block. Every call into our own code gets a **box** under the line that makes the call, inside the same code block. Boxes nest inside boxes.
+The entry (controller method, or the component that starts the action) is the top code block. Every code block with code (the top one and each `R<n>` section) opens with `` ```ts `` (`` ```tsx `` for frontend), so the terminal colours it as code; the tree block alone has no language. Every call into our own code gets a **box** under the line that makes the call, inside the same code block. Boxes nest inside boxes.
 
 ```
   return this.renames.availabilityOf(id, slug);
