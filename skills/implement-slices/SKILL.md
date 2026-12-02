@@ -111,6 +111,12 @@ Done when `git diff --stat` prints nothing: the next slice's diff starts empty. 
 
 Done with slices when every slice in the map is approved and every acceptance criterion in the spec has code and a passing test.
 
-Then run /polish with: the spec and `designs.md`. Other options keep their defaults: the full branch, full rounds, the full suite.
+Polish runs in a fresh session, so this chat's history stays out of its context; everything it needs is already in files. Give the user this command to copy, with real absolute paths (`$TMPDIR` expanded):
+
+```
+/polish spec: <spec or tickets path> designs: <work folder>/designs.md
+```
+
+Tell the user: run `/clear`, then paste it. Polish's other options keep their defaults.
 
 Leave the work uncommitted, and say so at the end.
