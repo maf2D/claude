@@ -27,10 +27,10 @@ The entry (controller method, or the component that starts the action) is the to
   return this.renames.availabilityOf(id, slug);
 
   ┌─ 🆕 DomainRenameService.availabilityOf(id, slug) · domain/domain-rename.service.ts
-  │ 🧱 New service: all rename logic. DomainService is already big.
-  │ 📝 Loads the Project of the Domain, asks "who claims this slug", turns the claim into an answer.
-  │ 🏁 free · invalid · taken + reason · 404 unknown Domain
-  │ 💡 Project loads first: an unknown id is 404 even for a bad slug.
+  │ // 🧱 New service: all rename logic. DomainService is already big.
+  │ // 📝 Loads the Project of the Domain, asks "who claims this slug", turns the claim into an answer.
+  │ // 🏁 free · invalid · taken + reason · 404 unknown Domain
+  │ // 💡 Project loads first: an unknown id is 404 even for a bad slug.
   │
   │ const project = await this.findProjectOf(id);              // the Domain's Project, or 404
   │ …
@@ -43,7 +43,7 @@ Each box starts with its card, then the code:
 - 📝 what the method does, one or two lines.
 - 🏁 every way it can end: each return kind and each error.
 - 💡 a choice that looks odd, one line. Optional.
-- Card lines are not code comments, so the code highlighter reads them as code. Never write `'` or a backtick in a card line: one `'` opens a string and turns the rest of the block orange. Write "the Project of the Domain", not "the Domain's Project"; "cannot", not "can't". Double quotes only in pairs on one line.
+- Every card line is a code comment: `│ // 📝 …`, a second line `│ //    …`. The terminal then shows the card in comment colour, and any text in it (`'`, backticks) is safe. The box header line stays plain, so its method name keeps its colour; write it with no `'`.
 
 Code lines:
 - Each line that matters gets a comment on its right: what it does and, when it matters, why. All comments in a block start at one column.

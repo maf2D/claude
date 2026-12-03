@@ -31,8 +31,8 @@ const slug = useWatch({ control: rename.form.control, name: 'slug' });  // the i
 const check = useRenameSlugCheck(domainId, currentSlug, slug);
 
   ┌─ 🆕 useRenameSlugCheck(domainId, currentSlug, typed) · domain-rename/hooks/use-rename-slug-check.ts
-  │ 📝 Turns the typed text into one check value. Asks the API only when typing stops.
-  │ 🏁 SlugCheck (free · invalid · unchanged · reserved · project · held · checkout) · null = show nothing
+  │ // 📝 Turns the typed text into one check value. Asks the API only when typing stops.
+  │ // 🏁 SlugCheck (free · invalid · unchanged · reserved · project · held · checkout) · null = show nothing
   │
   │ const settled = useDebouncedValue(typed.trim(), 300);              // waits 300ms: "harbour" asks once, not 7 times
   │ const isAsked = settled !== '' && settled !== currentSlug;         // empty or same slug → no request
@@ -48,7 +48,7 @@ const check = useRenameSlugCheck(domainId, currentSlug, slug);
   │ return slugCheckOf(data);
   │
   │   ┌─ 🆕 slugCheckOf(response) · domain-rename/util/slug-check-of.ts
-  │   │ 📝 API answer → one word for the pill.
+  │   │ // 📝 API answer → one word for the pill.
   │   │ taken → its takenReason (project if missing) · else → availability (free / invalid)
   │   └─
   └─
@@ -56,8 +56,8 @@ const check = useRenameSlugCheck(domainId, currentSlug, slug);
 <SlugCheck check={check} />
 
   ┌─ 🆕 SlugCheck({ check }) · domain-rename/components/slug-check/slug-check.tsx
-  │ 📝 A pill: green for free, red with the reason for anything else.
-  │ 🏁 nothing when check is null
+  │ // 📝 A pill: green for free, red with the reason for anything else.
+  │ // 🏁 nothing when check is null
   │
   │ if (!check) return null;
   │ <Badge tone={isFree ? 'normal' : 'destructive'} shape="pill">

@@ -36,15 +36,15 @@ async slugAvailabilityOf(@Param('id', ParseUUIDPipe) id, @Query(slugAvailability
   return this.renames.availabilityOf(id, slug);
 
   ┌─ 🆕 DomainRenameService.availabilityOf(id, slug) · domain/domain-rename.service.ts
-  │ 🧱 New service: all rename logic (check here, rename in Slice 4). DomainService is already big.
-  │ 📝 Loads the Project of the Domain, asks "who claims this slug", turns the claim into a rename answer.
-  │ 🏁 free · invalid (bad format) · taken + reason · 404 unknown Domain or no Project
+  │ // 🧱 New service: all rename logic (check here, rename in Slice 4). DomainService is already big.
+  │ // 📝 Loads the Project of the Domain, asks "who claims this slug", turns the claim into a rename answer.
+  │ // 🏁 free · invalid (bad format) · taken + reason · 404 unknown Domain or no Project
   │
   │ const project = await this.findProjectOf(id);                    // first: unknown id is 404 even for a bad slug
   │
   │   ┌─ 🆕 findProjectOf(id) (private)
-  │   │ 📝 Domain id → id and current slug of its Project.
-  │   │ 🏁 ProjectSlug · 404 domain-not-found
+  │   │ // 📝 Domain id → id and current slug of its Project.
+  │   │ // 🏁 ProjectSlug · 404 domain-not-found
   │   │
   │   │ const domain = await this.domains.findRenamable(id);         // 🆕 repo, one query: org, projectId, kind, status
   │   │ const project = domain?.projectId
@@ -56,8 +56,8 @@ async slugAvailabilityOf(@Param('id', ParseUUIDPipe) id, @Query(slugAvailability
   │   const refusal = renameRefusalOf(project, slug, claim);
   │
   │     ┌─ 🆕 renameRefusalOf(project, slug, claim) · domain/util/rename-refusal-of.ts
-  │     │ 📝 Pure function: why this Project cannot use this slug, or null.
-  │     │ 🏁 Unchanged · null (free or its own held old slug) · Reserved / Project / Held / Checkout
+  │     │ // 📝 Pure function: why this Project cannot use this slug, or null.
+  │     │ // 🏁 Unchanged · null (free or its own held old slug) · Reserved / Project / Held / Checkout
   │     │
   │     │ if (slug === project.slug) return Unchanged;               // same as now
   │     │ if (claim.kind === Held && claim.projectId === project.id)
@@ -69,11 +69,11 @@ async slugAvailabilityOf(@Param('id', ParseUUIDPipe) id, @Query(slugAvailability
   │ });
   │
   │   ┌─ 🆕 SlugClaimService.availabilityOf(slug, takenReasonOf) · slug/slug-claim.service.ts
-  │   │ 🧱 New service: "who claims this slug now?". Moved out of SlugService so Checkout
-  │   │    and rename read one rule. SlugService keeps its method and calls this inside.
-  │   │ 📝 Checks format, finds the claim, asks the callback if the claim means "taken".
-  │   │ 🏁 invalid (no DB read) · taken + reason · free
-  │   │ 💡 Callback: Checkout and rename treat claims differently (own hold / own old slug is free).
+  │   │ // 🧱 New service: "who claims this slug now?". Moved out of SlugService so Checkout
+  │   │ //    and rename read one rule. SlugService keeps its method and calls this inside.
+  │   │ // 📝 Checks format, finds the claim, asks the callback if the claim means "taken".
+  │   │ // 🏁 invalid (no DB read) · taken + reason · free
+  │   │ // 💡 Callback: Checkout and rename treat claims differently (own hold / own old slug is free).
   │   │
   │   │ if (!slugSchema.safeParse(slug).success)
   │   │   return { availability: Invalid, takenReason: null };       // bad format: stop before any query
@@ -81,8 +81,8 @@ async slugAvailabilityOf(@Param('id', ParseUUIDPipe) id, @Query(slugAvailability
   │   │ return takenReason ? { availability: Taken, takenReason } : FREE_SLUG;
   │   │
   │   │   ┌─ 🆕 SlugClaimService.claimOf(slug)
-  │   │   │ 📝 Who claims the slug. Fixed order, first match wins.
-  │   │   │ 🏁 Reserved · Held (domainId, projectId) · Project · Checkout (organisationId) · Free
+  │   │   │ // 📝 Who claims the slug. Fixed order, first match wins.
+  │   │   │ // 🏁 Reserved · Held (domainId, projectId) · Project · Checkout (organisationId) · Free
   │   │   │
   │   │   │ if (isReservedSlug(slug)) return { kind: Reserved };     // our own names (www, api…), no query
   │   │   │ const domain = await this.claims.findDomainAt(hostOf(slug));
@@ -133,7 +133,7 @@ private async recordRename(id, { slug, reason, confirmSlug }, actor): Promise<Re
   this.throwIfRefused(renameRefusalOf(project, slug, claim));        // renameRefusalOf → see Slice 1
 
     ┌─ 🆕 throwIfRefused(refusal) (private)
-    │ 📝 Turns a refusal into its HTTP error. null → nothing.
+    │ // 📝 Turns a refusal into its HTTP error. null → nothing.
     │ Unchanged → 409 slug-unchanged · Reserved → 409 slug-reserved · Held → 409 slug-held
     │ Project, Checkout → 409 project-slug-taken
     └─
