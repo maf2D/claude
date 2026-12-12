@@ -30,7 +30,7 @@ Make sure you are on a branch for this work, created from `dev` (or the default 
 
 ## 2. Slice map
 
-Read the spec and the code it touches. Write the slice map in chat:
+Read the spec and the code it touches. If the issue has a plan comment (`<!-- issue-plan -->`), every slice follows its Add / Edit / Don't touch list. Write the slice map in chat:
 
 ```
 Group A: check a new slug
