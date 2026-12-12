@@ -79,6 +79,8 @@ class ExpenseReport {                        // totals: no switch
   mealExpenses = 0;
   constructor(readonly expenses: Expense[]) {}
   totalUpExpenses(): void {
+    this.total = 0;
+    this.mealExpenses = 0;
     for (const e of this.expenses) {
       if (e.isMeal()) this.mealExpenses += e.amount;
       this.total += e.amount;

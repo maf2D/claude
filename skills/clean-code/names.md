@@ -44,8 +44,3 @@ Use the common English word. If a word needs a dictionary, pick a simpler one. D
 
 - Variables: short scope → short name; long scope → long name. `i`, `e` are fine in a 3-line loop; a module-level value needs a full name.
 - Functions and classes: the opposite. Wide, public use → short, general name (`serve`, `Account`). Narrow, private use → longer, exact name (`tryProcessInstructions`, `SavingsAccount`).
-
-```lua
--- short scope, short name
-for _, w in ipairs(vim.api.nvim_list_wins()) do close_if_floating(w) end
-```

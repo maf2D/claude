@@ -13,8 +13,9 @@ class Square implements Shape {
   area() { return this.size ** 2; }
 }
 
-// Array params: Dog[] passes as Animal[] and lets a Cat in (runtime TypeError, tsc --strict is silent).
+// Array params: Dog[] passes as Animal[], so the function can push a Cat into it.
+// tsc --strict is silent; the crash comes later, when code calls dog.bark() on the Cat.
 function feedAll(animals: readonly Animal[]) {}
 ```
 
-Smells: `throw new Error("not supported")` in an implemented method · `instanceof` / `type ===` in code that should not care · a wrapper component that drops native props · a test fake that behaves differently from the real thing.
+Smells: `throw new Error("not supported")` in an implemented method · `instanceof` / `type ===` outside the one place that lists all kinds (a factory, a namer like `ExpenseReportNamer`, `main.ts`) · a wrapper component that drops native props · a test fake that behaves differently from the real thing.

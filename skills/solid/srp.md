@@ -34,4 +34,4 @@ InvoicePage.tsx                    // UI only
 
 Shared helper trap: `regularHours()` used by both pay (Policy) and report (Operations). Accountants change it → report breaks. Give each actor its own copy.
 
-4 ways to split (no perfect one): one interface (actors still share a type) · extract classes (all import `Employee`) · facade (one meeting point, easy to find) · separate interfaces (actors apart, one impl class).
+4 ways to split (no perfect one): one interface (actors still share a type) · extract classes (all import `Employee`) · facade (easy to find, but all actors meet in the facade again) · separate interfaces (actors apart, but devs hunt for the right interface and all code sits in one impl class).

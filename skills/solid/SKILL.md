@@ -7,10 +7,11 @@ description: SOLID design for TypeScript, React and Node code. Use when writing 
 
 Apply Uncle Bob's SOLID as a **design pass** before and while writing code. The user learned SOLID from Clean Coders; speak in those terms (actor, policy, detail, plugin, backwards coupling).
 
-Scale the pass to the change. A one-line fix or a small edit inside one existing module gets only step 6. A new module, feature, or refactor gets every step. For a whole domain with many kinds (e.g. pay types, plans, channels), read [payroll.md](payroll.md): all five rules in one design.
+Scale the pass to the change. A one-line fix or a small edit inside one existing module gets steps 2, 3 and 6: it adds no second actor, no new `switch` on kind, and keeps every promise. A new module, feature, or refactor gets every step. For a whole domain with many kinds (e.g. pay types, plans, channels), read [payroll.md](payroll.md): all five rules in one design.
 
 ## Steps
 
+0. **Clean code.** Read [clean-code/SKILL.md](../clean-code/SKILL.md) and apply its rules to every new or changed line, at every scale.
 1. **Actors.** Name every group of people who would ask to change this code (e.g. Policy = business rules, Architecture = DB/storage, Operations = reports/UI). Done when each piece of planned code has exactly one actor.
 2. **Split by actor (S).** One module per actor. Code that looks the same but serves two actors stays in two places. In React: rules in a plain `.ts` file, data in a hook, the component renders only. Examples: [srp.md](srp.md).
 3. **Variants → plugins (O).** For each real `A | B | C` kind that exists today, make an interface plus one class/object per kind. The core calls the interface with no `switch` on kind; only factories / `main.ts` list all kinds. Use a Null Object instead of `if (!x)` branches. Build for variants the user needs now; add the interface when a second variant really appears. Examples (expense report, notifiers, React props): [ocp.md](ocp.md).

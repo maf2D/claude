@@ -1,11 +1,12 @@
 ---
 name: clean-code
-description: Clean code rules for names, functions, objects and comments, in any language. Use when writing or refactoring code.
+description: Clean code rules for names, functions, objects and comments, in any language. Loaded by the solid skill.
+disable-model-invocation: true
 ---
 
 # Clean code
 
-Uncle Bob's Clean Code rules, tuned for AI-written code. The rules hold for any language (Lua, TS, Python...); examples are in TS, with Lua where it differs. Runs alongside the [solid](../solid/SKILL.md) skill on bigger work.
+Uncle Bob's Clean Code rules, tuned for AI-written code. The rules hold for any language (Lua, TS, Python...); examples are in TS. Loaded by the [solid](../solid/SKILL.md) skill.
 
 **Scope:** new and changed lines follow every rule. Leave untouched code as it is unless the user asks for a cleanup; this keeps diffs small.
 

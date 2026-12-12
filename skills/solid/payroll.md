@@ -1,5 +1,7 @@
 # All together — Payroll
 
+Actors: **Operations** (people who add, change and pay employees through the UI) · **Policy** (how much and when employees are paid) · **Union** (union dues and service charges).
+
 Find actors → data dictionary as types → every `A | B | C` becomes interface + one class per option.
 ```ts
 // Policy: how much
@@ -117,6 +119,14 @@ class UseCaseFactoryImpl implements UseCaseFactory {
     }
   }
 }
+```
+
+Known shortcut: `AddHourlyEmployeeUseCase` is not really a `UseCase<AddEmployeeRequest>`; it handles only hourly requests (generics rule in [lsp.md](lsp.md)). TypeScript allows it, and it is safe only because the builder and the factory switch on the same `payType`. When that is not enough, give the factory one entry per pay type that builds the request and runs the use case together:
+```ts
+const addEmployee: Record<string, (body: unknown) => Promise<void>> = {
+  hourly: (body) => addHourly.execute(buildHourlyRequest(body)),
+  // salaried, commissioned ...
+};
 ```
 
 No perfect design. Build for today's real variants, not a guessed future.

@@ -46,19 +46,3 @@ Read the file top to bottom like a story: abstract first, details below.
 
 - Class: fields, then public methods, then private helpers right below the method that first calls them.
 - Module: the exported function(s) first, then private helpers in the order they are called.
-
-```lua
-local M = {}
-local create_buffer, show_in_float  -- forward-declare locals so helpers can live below
-
-function M.open()                    -- public, abstract
-  local buf = create_buffer()
-  show_in_float(buf)
-end
-
--- helpers below, in call order (assigns to the locals above)
-function create_buffer() end
-function show_in_float(buf) end
-
-return M
-```

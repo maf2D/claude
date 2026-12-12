@@ -41,4 +41,6 @@ async function chargeCustomer(
 await chargeCustomer({ stripe: fakeStripe, logger: silentLogger }, "cus_1", 500);
 ```
 
+Signs of backwards coupling: you must call one function before another works · running one test also runs another test.
+
 Imports: a huge `utils.ts` that imports DB, logger, PDF lib → split it.
