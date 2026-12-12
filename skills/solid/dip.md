@@ -10,7 +10,7 @@ export class A {
 }
 
 // b.ts
-import type { MyInterface } from "./a";   // B imports A's interface
+import type { MyInterface } from "./a";
 export class B implements MyInterface { f() { /* details */ } }
 
 // main.ts

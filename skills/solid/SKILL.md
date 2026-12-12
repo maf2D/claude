@@ -1,11 +1,13 @@
 ---
 name: solid
-description: SOLID design for TypeScript, React and Node code. Use when writing a new module, service, class, component or feature; when refactoring code that mixes concerns; or when the user asks for clean, testable or SOLID code.
+description: SOLID design for code in any language (TypeScript, React, Node, Lua). Use when writing a new module, service, class, component or feature; when refactoring code that mixes concerns; or when the user asks for clean, testable or SOLID code.
 ---
 
 # SOLID design
 
 Apply Uncle Bob's SOLID as a **design pass** before and while writing code. The user learned SOLID from Clean Coders; speak in those terms (actor, policy, detail, plugin, backwards coupling).
+
+Examples are in TypeScript. In another language, use that language's version of each tool (interface, type-only import, `Pick`, composition root). For Lua, read [lua.md](lua.md).
 
 Scale the pass to the change. A one-line fix or a small edit inside one existing module gets steps 2, 3 and 6: it adds no second actor, no new `switch` on kind, and keeps every promise. A new module, feature, or refactor gets every step. For a whole domain with many kinds (e.g. pay types, plans, channels), read [payroll.md](payroll.md): all five rules in one design.
 
@@ -17,7 +19,7 @@ Scale the pass to the change. A one-line fix or a small edit inside one existing
 3. **Variants → plugins (O).** For each real `A | B | C` kind that exists today, make an interface plus one class/object per kind. The core calls the interface with no `switch` on kind; only factories / `main.ts` list all kinds. Use a Null Object instead of `if (!x)` branches. Build for variants the user needs now; add the interface when a second variant really appears. Examples (expense report, notifiers, React props): [ocp.md](ocp.md).
 4. **Policy owns the interface (D).** Business rules import only interfaces that live beside them. DB, HTTP, Stripe, files, `fetch` implement those interfaces with `import type`. Wire everything in `main.ts` / the composition root (or React context for the API client). Use this at the edges (slow, external, swappable), plain imports everywhere else. Examples (repo, Stripe port, React context): [dip.md](dip.md).
 5. **Narrow dependencies (I).** Each function, class and component takes only what it uses: `name: string` instead of `user: User`, `email` instead of `req`, `Pick<Ctx, "stripe" | "logger">` instead of the full context. Small interfaces per client; one big class may implement many. Examples: [isp.md](isp.md).
-6. **Keep promises (L).** Every implementation honours the full behaviour callers expect from its type: every method works, same errors, same side effects. A subtype that can only partly promise gets a smaller shared interface. Prefer `readonly T[]` for array params of a base type. Test fakes behave like the real thing. Examples: [lsp.md](lsp.md).
+6. **Keep promises (L).** Every implementation honours the full behaviour callers expect from its type: every method works, same errors, same side effects. A subtype that can only partly promise gets a smaller shared interface. In typed languages, prefer `readonly T[]` for array params of a base type. Test fakes behave like the real thing. Examples: [lsp.md](lsp.md).
 
 ## Finish
 
