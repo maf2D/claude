@@ -67,7 +67,8 @@
   "theme": "dark",
   "editorMode": "vim",
   "switchModelsOnFlag": false,
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
-  "inputNeededNotifEnabled": true
+  "remoteControlAtStartup": true
 }
