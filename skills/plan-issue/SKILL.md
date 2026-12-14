@@ -18,7 +18,9 @@ Done when you can state in one sentence what the issue asks for.
 
 Read every file the issue touches, and the files around them: the types, modules and names that already exist for these concepts.
 
-Done when every concept in the issue maps to an existing name and path, or is known to be new.
+As you read, note every **gap**: something in this code that is not ideal, such as a SOLID break, a vague or wrong name, a missing test, or a rule written in two places. Note its path and what it costs.
+
+Done when every concept in the issue maps to an existing name and path, or is known to be new, and every gap you saw is noted.
 
 ## 3. Design
 
@@ -36,6 +38,8 @@ Done when every planned piece has exactly one actor and sits in Add, Edit or Don
 ## 4. Draft
 
 Write the plan in chat using [`TEMPLATE.md`](TEMPLATE.md). All six sections, always; a section the issue doesn't need says "No change, uses existing `X`".
+
+**Gaps**: under the draft, list the gaps from step 2 that the plan does not fix. Worst first, at most 5, one line each: `path`: what is not ideal, and what it costs. If there are more, say how many. Gaps stay in chat; the posted comment holds the plan only.
 
 **Too big**: the Add list spans several areas or many new classes. Warn the user and suggest splitting the issue with /to-tickets. Continue only if the user says so.
 
