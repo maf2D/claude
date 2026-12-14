@@ -18,6 +18,4 @@ Run typechecking regularly, and single test files regularly.
 
 Done when every acceptance criterion in the spec has code and a passing test, and typecheck is green.
 
-Then run /polish, passing it the spec or tickets you worked from. It runs the full test suite.
-
 Leave the work uncommitted, and say so at the end.
