@@ -39,6 +39,16 @@ Done when every planned piece has exactly one actor and sits in Add, Edit or Don
 
 Write the plan in chat using [`TEMPLATE.md`](TEMPLATE.md). All six sections, always; a section the issue doesn't need says "No change, uses existing `X`".
 
+**Model tree**: the terminal shows Mermaid as raw code, so under section 3 also draw the model as a text tree, in chat only. One group per flow, headed by the actor and what they do in plain words; each line a full class name and how it links to the next:
+
+```
+Staff suspends a project (api)
+  OperatorProjectSuspendController
+    └─ calls ProjectSuspendService
+         ├─ calls ProjectSuspendRepository ── writes ──▶ project.suspended_at
+         └─ calls EventService (existing)
+```
+
 **Gaps**: under the draft, list the gaps from step 2 that the plan does not fix. Worst first, at most 5, one line each: `path`: what is not ideal, and what it costs. If there are more, say how many. Gaps stay in chat; the posted comment holds the plan only.
 
 **Too big**: the Add list spans several areas or many new classes. Warn the user and suggest splitting the issue with /to-tickets. Continue only if the user says so.
@@ -59,7 +69,7 @@ Done when no ❔ is left and the user has accepted or dropped every NEW PATTERN.
 
 ## 6. Approve
 
-Show the final plan in chat. Stop for the user's OK: the comment is visible to the team.
+Show the final plan in chat, with the model tree. Stop for the user's OK: the comment is visible to the team.
 
 ## 7. Post
 

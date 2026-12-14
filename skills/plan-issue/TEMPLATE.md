@@ -25,13 +25,13 @@ type PayType = Hourly | Salaried;
 
 ### 3. Model
 
-Interfaces (I) and the classes behind them. Each box carries its owner actor's letter. NEW PATTERN pieces say so.
+Interfaces and the classes behind them. Every word is a full name, because the user reads the raw source: the node id is the class name (`DomainServiceFindProjectByHost` for a method), and the label holds the class name, then `(interface)`, `(existing)` or `(NEW PATTERN)`, then the owner actor's full name.
 
 ```mermaid
 flowchart LR
-  Employee --> PayType["PayType (I)"]
-  PayType --> Hourly["HourlyPay · P"]
-  PayType --> Salaried["SalariedPay · P"]
+  Employee["Employee (existing) · Payroll clerk"] --> PayType["PayType (interface) · Payroll clerk"]
+  PayType --> HourlyPay["HourlyPay · Payroll clerk"]
+  PayType --> SalariedPay["SalariedPay · Payroll clerk"]
 ```
 
 ### 4. Use cases
