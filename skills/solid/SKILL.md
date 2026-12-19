@@ -5,6 +5,8 @@ description: SOLID design for code in any language (TypeScript, React, Node, Lua
 
 # SOLID design
 
+First read the repo's coding standards (the file `CLAUDE.md` or `AGENTS.md` points to for writing code). Where they disagree with this skill, the repo standards win.
+
 Apply Uncle Bob's SOLID as a **design pass** before and while writing code. The user learned SOLID from Clean Coders; speak in those terms (actor, policy, detail, plugin, backwards coupling).
 
 Examples are in TypeScript. In another language, use that language's version of each tool (interface, type-only import, `Pick`, composition root). For Lua, read [lua.md](lua.md).

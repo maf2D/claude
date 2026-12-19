@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Clean code
 
+First read the repo's coding standards (the file `CLAUDE.md` or `AGENTS.md` points to for writing code). Where they disagree with this skill, the repo standards win.
+
 Uncle Bob's Clean Code rules, tuned for AI-written code. The rules hold for any language (Lua, TS, Python...); examples are in TS. Loaded by the [solid](../solid/SKILL.md) skill.
 
 **Scope:** new and changed lines follow every rule. Leave untouched code as it is unless the user asks for a cleanup; this keeps diffs small.
