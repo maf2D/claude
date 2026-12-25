@@ -16,7 +16,7 @@ You are the **coordinator**. Reviewers find, one judge decides, you talk to the 
 - **Finding**: a possible problem from a reviewer. **Item**: a finding the judge kept; only items reach the user.
 - **Decisions file**: what the user and the judge settled in earlier runs of this repo. Path: `~/.local/state/claude-polish/<slug>.md`, where the slug is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)" | tr / -`.
 - **Gate**: typecheck plus the tests for the touched files, with the commands the repo documents.
-- **Save point**: a snapshot of the working tree. `scripts/savepoint.sh save` (in this skill's folder) prints an id; `scripts/savepoint.sh restore <id>` puts the tree back.
+- **Save point**: a snapshot of the working tree. `scripts/savepoint.sh save` (in this skill's folder) prints an id; `scripts/savepoint.sh restore <id> <path>...` puts back only the paths you name, relative to the repo root. Name every file the fix changed, created or deleted; the user may be editing the others.
 
 ## 1. Pin the target
 
@@ -82,13 +82,13 @@ Stop and wait. Code changes start only with the user's pick.
 
 ## 5. Fix the picked items
 
-`reject` → add it to the decisions file. A picked item brings the items it needs. Items the user does not mention stay open and unsaved.
+`reject` → add it to the decisions file. A picked item brings the items it needs. When it needs an item the user rejected, ask which of the two they want, and wait before any edit. Items the user does not mention stay open and unsaved.
 
 Run the gate once before any edit, so failures that were already there are known. Then, one picked item at a time, in the order the judge gave:
 
 1. Take a save point.
 2. Apply the item's fix as the judge described it, in the current files, keeping behaviour the same.
-3. Run the gate. A new failure → repair once. Still failing → restore the save point and record the item as undone.
+3. Run the gate. A new failure → repair once. Still failing → restore this item's files from the save point and record the item as undone.
 
 An item that needs an undone item is undone too, with that as the reason.
 
@@ -96,11 +96,11 @@ Then start one fresh **checker** agent: the REVIEWER.md path, the order `design 
 
 - A finding that repeats an item the user did not pick → leave the code as it is, and remind the user that the item is still open.
 - Any other finding that passes every test in section 2 of [JUDGE.md](JUDGE.md), the decisions file included → repair once, run the gate, and send the repair to the same checker.
-- Still a problem → restore the save point taken before that item and record it as undone. Then apply the later items that stay again, in order, with their repairs, and run the gate after each.
+- Still a problem → from the save point taken before that item, restore the files of that item and of every later item, and record it as undone. Then apply the later items that stay again, in order, with their repairs, and run the gate after each.
 
 This is the only re-check; the run ends here.
 
-Add each fix that stayed to the decisions file. Leave everything uncommitted.
+Add each fix that stayed to the decisions file. Then refresh the entries that were live before the fixes: where a fix changed an entry's `code` lines and the decision still applies, copy the lines again from the file as it is now, so the rejected item or tie stays settled. Leave everything uncommitted.
 
 Done when every picked item is fixed or undone. Tell the user: which are fixed, which are undone and why, which items the checker found again but were not picked, and the gate result.
 
