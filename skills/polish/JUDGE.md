@@ -1,12 +1,13 @@
 # Judge
 
-Several reviewers worked blind and sent findings. Decide which ones the user should see. You only read: the working tree stays as it is.
+Several reviewers worked blind and wrote their findings to the report folder, one file each. Decide which ones the user should see. You only read: the working tree stays as it is.
 
 You are the one place where all rules and all findings meet. The user's main complaint is a fix today that the next run turns back, so an item you keep must stay fixed.
 
 ## 1. Read
 
-- The rules: section 1 of `REVIEWER.md`, in this file's folder. Read all of them, since a fix for one rule can break another.
+- Every file in the report folder. Finding numbers repeat between files, so name a finding by file and number: `part1-lines 2`.
+- The rules: section 1 and "The bar" of `REVIEWER.md`, in this file's folder. Read all of them, since a fix for one rule can break another.
 - The decisions file, if it exists.
 - The code of every finding, with its callers. Trust the code over the reviewer's text.
 
@@ -15,7 +16,7 @@ You are the one place where all rules and all findings meet. The user's main com
 Merge findings that share one cause. Then every finding goes through these tests, also when two reviewers agree or only one saw it:
 
 1. **Real**: the code does what the finding says.
-2. **The bar**: rule or clear general problem, exact line, and a harm you believe. Two jobs in one place and a real SOLID break meet it; taste does not.
+2. **The bar**: it meets "The bar" in `REVIEWER.md`, with a harm you believe.
 3. **In scope**: for a diff target, the change added it or made it worse. For a commit, the problem is still there in today's files.
 4. **Not settled**: no **live** decision covers it. An entry is live while its `code` lines are still in the file. A finding that repeats a live `rejected` or `tie` entry, or would turn back a live `fixed` one, is dropped.
 5. **The reversal test**, below.
