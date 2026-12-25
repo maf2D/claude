@@ -10,7 +10,7 @@ A function does one thing at one level of abstraction. Error handling is one thi
 
 ## Arguments
 
-- Max 3 positional args. More → one options object (Lua: one table).
+- Max 3 positional args. More → one options object holding only the values the function uses. Use the language's own form: a table in Lua, keyword-only args or a dataclass in Python, a params struct in Go.
 - A boolean that switches behaviour means two functions: `render(page, true)` → `renderForPrint(page)` and `renderForScreen(page)`. Booleans as plain data inside an options object are fine (`{ visible: true }`).
 - Optional means optional: leave the field out. A `null` / `nil` passed to mean "skip this step" is a hidden boolean; split the function.
 - Return results; leave arguments unchanged (no output args).
@@ -25,7 +25,7 @@ createWindow(buf, { width: 80, height: 20, border: "rounded" });
 
 ## Guard clauses
 
-Handle the edge cases first and return early, so the main path is flat. Prefer `find` / `some` / `every` / `filter` over loops with `break` or flags.
+Handle the edge cases first and return early, so the main path is flat. An empty check repeated in two or more places may want a Null Object: step 3 of [solid](../solid/SKILL.md). Prefer `find` / `some` / `every` / `filter` over loops with `break` or flags.
 ```ts
 function discountFor(user: User | undefined): number {
   if (!user) return 0;

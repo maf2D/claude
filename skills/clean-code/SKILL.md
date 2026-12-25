@@ -16,7 +16,7 @@ Uncle Bob's Clean Code rules, tuned for AI-written code. The rules hold for any 
 
 1. **Names.** Names show intent in plain, common English words: a reader who is not a native speaker understands them without a dictionary. Nouns for classes and data, verbs for functions, `is`/`has`/`can` for booleans. Details: [names.md](names.md).
 2. **Functions.** Each function does one thing at one level of abstraction: soft limit ~20 lines, hard limit ~40. Max 3 positional args, then one options object/table. Guard clauses, a blank line between steps (paragraphs), pure functions, command/query split, stepdown order. Details: [functions.md](functions.md).
-3. **Switch on kind.** A `switch`/`if` chain on a type field that repeats in several places becomes plugins: follow the O step of [solid](../solid/ocp.md).
+3. **Switch on kind.** One `switch`/`if` chain on a type field is fine. The same one in two or more places becomes plugins: follow step 3 of [solid](../solid/SKILL.md).
 4. **Objects and data.** Talk only to your direct friends (Law of Demeter) when the object has behaviour; plain data may be chained. Objects expose what callers need, never raw fields. Choose data + functions or objects with methods on purpose. Details: [objects.md](objects.md).
 5. **Classes.** A class does one job: you can name it without "and". More than ~7 private methods, or a group of methods that share their own data, hides a second class: extract it. A raw array read by index (`hunk[2]`) becomes a small class with named fields. Details: [classes.md](classes.md).
 6. **Comments.** Code explains *what*; comments explain *why*. Details: [comments.md](comments.md).
