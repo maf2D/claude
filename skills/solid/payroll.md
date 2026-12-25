@@ -2,7 +2,7 @@
 
 Actors: **Operations** (people who add, change and pay employees through the UI) · **Policy** (how much and when employees are paid) · **Union** (union dues and service charges).
 
-Find actors → data dictionary as types → every `A | B | C` that is branched on in two or more places becomes interface + one class per option.
+Find actors → data dictionary as types → every `A | B | C` becomes interface + one class per option.
 ```ts
 // Policy: how much
 interface PayType { calculatePay(period: Period): number; }

@@ -1,8 +1,6 @@
 # O — plugins
 
 Core idea: old code talks to an interface; new behaviour = new class.
-
-When: the same kind is branched on in two or more places (step 3 of [SKILL.md](SKILL.md)). The short smells below show one of those places.
 ```ts
 interface Reader { getChar(): string | null; }
 interface Writer { putChar(c: string): void; }

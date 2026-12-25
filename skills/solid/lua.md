@@ -24,7 +24,7 @@ return M
 -- db/employee_repository.lua       (Architecture)
 ```
 
-## O — one table per kind, when an `if kind ==` chain repeats in two or more places
+## O — one table per kind, no `if kind ==` chain
 
 ```lua
 ---@class Notifier
@@ -35,7 +35,7 @@ EmailNotifier.__index = EmailNotifier
 function EmailNotifier.new(address) return setmetatable({ address = address }, EmailNotifier) end
 function EmailNotifier:send(message) --[[ ... ]] end
 
-local NullNotifier = { send = function(self, message) end }   -- Null Object: replaces a repeated `if notifier then`
+local NullNotifier = { send = function(self, message) end }   -- Null Object instead of `if notifier then`
 
 -- factory: the only place that lists all kinds
 local by_kind = { email = EmailNotifier.new, sms = SmsNotifier.new }
