@@ -34,6 +34,25 @@ function discountFor(user: User | undefined): number {
 }
 ```
 
+## Paragraphs
+
+Write a function body, tests included, in **paragraphs**: the lines of one small step sit together, and one blank line separates it from the next step.
+
+- A value and its guard are one paragraph; the blank line goes after the guard.
+- A body with a single step, usually 2-3 lines, is one paragraph.
+- A test reads as setup, action, check.
+- More than ~4 paragraphs hints at a hidden second job: look for a function to extract.
+
+```ts
+const user = await findUser(id);
+if (!user) return;
+
+const total = sumPrices(user.cart);
+const discount = discountFor(user);
+
+await charge(user, total - discount);
+```
+
 ## Pure functions and command/query
 
 - Prefer pure functions: the result depends only on the inputs. Use `const` / `local`, build new values with `map` / `filter` / `reduce`, keep inputs unchanged.
