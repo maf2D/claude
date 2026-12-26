@@ -64,7 +64,7 @@
     "enabled": true,
     "mode": "hold"
   },
-  "theme": "dark",
+  "theme": "custom:rose-pine-dawn",
   "editorMode": "vim",
   "switchModelsOnFlag": false,
   "inputNeededNotifEnabled": true,

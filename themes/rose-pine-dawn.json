@@ -1,0 +1,17 @@
+{
+  "name": "Rose Pine Dawn",
+  "base": "light",
+  "overrides": {
+    "text": "#464261",
+    "diffAdded": "#dce8e0",
+    "diffRemoved": "#f3dcdc",
+    "diffAddedWord": "#b5d3c6",
+    "diffRemovedWord": "#e6b8be",
+    "diffAddedDimmed": "#e9eee6",
+    "diffRemovedDimmed": "#f6e8e4",
+    "userMessageBackground": "#f2e9e1",
+    "userMessageBackgroundHover": "#dfdad9",
+    "bashMessageBackgroundColor": "#f2e9e1",
+    "memoryBackgroundColor": "#f2e9e1"
+  }
+}
