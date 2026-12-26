@@ -55,15 +55,16 @@ First collect the **known** entries: every live `open` or `bug` entry for the ta
 
 Then save this run to the decisions file (format below), before the user answers, since they may never answer: new items as `open`, new possible bugs as `bug` with the level from the judge, `Common` or `Rare`, ties as `tie`, and the dropped findings the judge marked `save` as `dropped`.
 
-Then print the result, in this order. Leave out empty parts.
+Then print the result, in this order, with the bold names as titles. Leave out empty parts.
 
 1. **Verdict.** No `Fix` item, new or known → `OK: <n> files checked, nothing that must be fixed.` Else → `<n> files checked, <n> to fix.`
 2. **Fix**: the new `Fix` items, worst first, in the item format below.
 3. **Optional**: the new `Optional` items, in the same format. Say that the code is fine without them.
 4. **Possible bugs**: the new `Common` ones, one line each: file, line, what the user does, what goes wrong.
-5. **Already known**: one line per known `open` entry and known `Common` bug: file, level or `bug`, what it is about.
-6. **Rare bugs**: only the count of live `Rare` bugs for the target's files, new and known: `<n> rare bugs saved in <decisions file path>.`
-7. **Left out**: files not checked, and why.
+5. **Still open: polish can fix**: one line per known `open` entry: number, file, level, what it is about.
+6. **Still open: bugs for a separate task**: one line per known `Common` bug: file, what it is about.
+7. **Rare bugs (hidden)**: only the count of live `Rare` bugs for the target's files, new and known: `<n> rare bugs saved in <decisions file path>.`
+8. **Left out**: files not checked, and why.
 
 Number the items in one row through Fix, Optional and the known `open` entries, so each can be picked by number. Bugs have no number: they change behaviour, so they are a separate task.
 
