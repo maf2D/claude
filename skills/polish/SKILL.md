@@ -12,7 +12,7 @@ You are the **coordinator**. Reviewers find, one judge decides, you talk to the 
 ## Terms
 
 - **Target**: the code under check. A **diff target** (uncommitted changes, commit, range) is judged on what the change added or made worse. A **whole target** (file, folder) is judged on everything in it.
-- **Part**: closely related files that one reviewer checks together, such as a feature's modules, their tests and helpers. Fill it up to ~800 lines (whole files, `wc -l`) and at most 8 files. A file over 800 lines is a part alone.
+- **Part**: closely related files that one reviewer checks together, such as a feature's modules and helpers. Fill it up to ~1200 lines (whole files, `wc -l`), with any number of files. A file over 1200 lines is a part alone.
 - **Finding**: a possible problem from a reviewer. **Item**: a finding the judge kept; only items reach the user. Each has a **level**, `Fix` or `Optional`, set by the judge.
 - **Decisions file**: the memory between runs of this repo: what was settled, and what is still open. An entry is **live** while its `code` lines are still in the file. Path: `~/.local/state/claude-polish/<slug>.md`, where the slug is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)" | tr / -`.
 - **Gate**: typecheck plus the tests for the touched files, with the commands the repo documents.
@@ -24,7 +24,7 @@ You are the **coordinator**. Reviewers find, one judge decides, you talk to the 
 - **File or folder** → whole target.
 - **Commit** → its diff against its parent. **Range** → its diff. Reviewers read the files as they were at that commit (`git show <sha>:<path>`).
 
-Leave out generated files, lock files and third-party code. List every remaining file and group all of them into as few parts as the limits allow, keeping related files together.
+Leave out generated files, lock files and third-party code. Leave out tests (with their helpers) and docs too, unless the user asks for them ("with tests", "with docs") or the target holds nothing else. List every remaining file and group all of them into as few parts as the limits allow, keeping related files together.
 
 More than 10 parts → tell the user the number of files, parts and agents (2 per part, plus up to 3: cross-part reviewer, judge, checker), and ask whether to go on or choose less. Wait for the answer.
 
@@ -35,7 +35,7 @@ Done when every file is in exactly one part or on the left-out list.
 Make a **report folder** outside the repo with `mktemp -d`. Start these `general-purpose` agents in parallel, leaving `model` unset so they use this chat's model:
 
 - **Two reviewers per part**, one with the order `lines first`, one with `design first`.
-- **One cross-part reviewer**, when there are 2 or more parts, with the order `cross-part` and all the files.
+- **One cross-part reviewer**, when there are 2 or more parts or 5 or more files, with the order `cross-part` and all the files.
 
 Each prompt holds: the absolute path of [REVIEWER.md](REVIEWER.md) with "read it and follow it", the repo path, the target kind, the diff command or commit, the files, the order, and the reviewer's own report file in the report folder, such as `part1-lines.md`. Reviewers work blind: leave other reviewers, the decisions file and your own opinion out of the prompt.
 
@@ -100,7 +100,7 @@ Stop and wait. Code changes start only with the user's pick.
 Run the gate once before any edit, so failures that were already there are known. Then, one picked item at a time, in the order the judge gave:
 
 1. Take a save point.
-2. Apply the item's fix as the judge described it, in the current files, keeping behaviour the same.
+2. Apply the item's fix as the judge described it, in the current files. Behaviour stays the same, except for a wrong result the item names.
 3. Run the gate. A new failure → repair once. Still failing → restore this item's files from the save point and record the item as undone.
 
 An item that needs an undone item is undone too, with that as the reason.

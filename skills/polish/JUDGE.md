@@ -13,7 +13,7 @@ You are the one place where all rules and all findings meet. The user's main com
 
 ## 2. Test each finding
 
-Merge findings that share one cause. Then every finding goes through these tests, also when two reviewers agree or only one saw it:
+Merge findings that share one cause, possible bugs included: a design finding and the bug it causes are one item. Then every finding goes through these tests, also when two reviewers agree or only one saw it:
 
 1. **Real**: the code does what the finding says.
 2. **The bar**: it meets "The bar" in `REVIEWER.md`, with a harm you believe.
@@ -41,6 +41,8 @@ Every kept item gets one level. Ask: does the harm need somebody to make a mista
 
 - **Fix**: no mistake needed. The harm is there today (a user or caller gets a wrong result or message), or it hits anyone who makes a normal, correct change here (one rule must be edited in two places; two jobs in one function get in each other's way).
 - **Optional**: the harm comes only after a mistake or a misreading (someone "cleans" a strange text, or forgets an unwritten rule), or it is small.
+
+A design problem that already causes a bug is `Fix`, also when the bug is rare; name the bug in its harm. Section 5 is for bugs with no design problem behind them.
 
 Not sure → `Optional`. In the item, name the change or the wrong result that makes it `Fix`.
 
