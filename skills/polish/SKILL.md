@@ -13,8 +13,8 @@ You are the **coordinator**. Reviewers find, one judge decides, you talk to the 
 
 - **Target**: the code under check. A **diff target** (uncommitted changes, commit, range) is judged on what the change added or made worse. A **whole target** (file, folder) is judged on everything in it.
 - **Part**: closely related files that one reviewer checks together, such as a feature's modules, their tests and helpers. Fill it up to ~800 lines (whole files, `wc -l`) and at most 8 files. A file over 800 lines is a part alone.
-- **Finding**: a possible problem from a reviewer. **Item**: a finding the judge kept; only items reach the user.
-- **Decisions file**: what the user and the judge settled in earlier runs of this repo. Path: `~/.local/state/claude-polish/<slug>.md`, where the slug is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)" | tr / -`.
+- **Finding**: a possible problem from a reviewer. **Item**: a finding the judge kept; only items reach the user. Each has a **level**, `Fix` or `Optional`, set by the judge.
+- **Decisions file**: the memory between runs of this repo: what was settled, and what is still open. An entry is **live** while its `code` lines are still in the file. Path: `~/.local/state/claude-polish/<slug>.md`, where the slug is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)" | tr / -`.
 - **Gate**: typecheck plus the tests for the touched files, with the commands the repo documents.
 - **Save point**: a snapshot of the working tree. `scripts/savepoint.sh save` (in this skill's folder) prints an id; `scripts/savepoint.sh restore <id> <path>...` puts back only the paths you name, relative to the repo root. Name every file the fix changed, created or deleted; the user may be editing the others.
 
@@ -47,15 +47,26 @@ No findings and no possible bugs from any reviewer → step 4.
 
 Else start one `general-purpose` agent, `model` unset. Its prompt holds: the absolute path of [JUDGE.md](JUDGE.md) with "read it and follow it", the repo path, the target, the decisions file path, and the path of the report folder. One judge sees all of them together; that is what stops one fix from fighting another.
 
-Done when every finding is accounted for as an item, merged, dropped or a tie.
+Done when every finding is accounted for as an item, known, merged, dropped or a tie, and every possible bug as kept, known, merged or dropped.
 
 ## 4. Report
 
-Append the judge's ties to the decisions file (format below). Then print the result.
+First collect the **known** entries: every live `open` or `bug` entry for the target's files that was in the decisions file before this run, also when no reviewer found it again.
 
-No items → `OK: <n> files checked, no design problems.`
+Then save this run to the decisions file (format below), before the user answers, since they may never answer: new items as `open`, new possible bugs as `bug`, ties as `tie`, and the dropped findings the judge marked `save` as `dropped`.
 
-Items → worst first, each like this:
+Then print the result, in this order. Leave out empty parts.
+
+1. **Verdict.** No `Fix` item, new or known → `OK: <n> files checked, nothing that must be fixed.` Else → `<n> files checked, <n> to fix.`
+2. **Fix**: the new `Fix` items, worst first, in the item format below.
+3. **Optional**: the new `Optional` items, in the same format. Say that the code is fine without them.
+4. **Possible bugs**: the new ones, one line each: file, line, what goes wrong.
+5. **Already known**: one line per known entry: file, level or `bug`, what it is about.
+6. **Left out**: files not checked, and why.
+
+Number the items in one row through Fix, Optional and the known `open` entries, so each can be picked by number. Bugs have no number: they change behaviour, so they are a separate task.
+
+The item format:
 
 ````
 **1. `src/billing/invoice.ts:42`: two jobs in one function** (SOLID: S)
@@ -74,15 +85,15 @@ After:
 
 The `Needs` line is there only when the judge gave the item a `needs`.
 
-Then, when there are any: **Possible bugs** (one line each: file, line, what goes wrong) and **Left out** (files not checked, and why).
+When the verdict is OK, add the **done line**: `Done: no need to run polish on this again until the code changes.`
 
-End with: `Reply "fix 1, 3", "fix all", or "reject 2: <reason>".`
+When there are numbered items, end with: `Reply "fix 1, 3", "fix all" (only level Fix), or "reject 2: <reason>".` Offer "fix all" only when there is a `Fix` item. `fix all` means every `Fix` item, new and known; `Optional` items are picked by number.
 
 Stop and wait. Code changes start only with the user's pick.
 
 ## 5. Fix the picked items
 
-`reject` → add it to the decisions file. A picked item brings the items it needs. When it needs an item the user rejected, ask which of the two they want, and wait before any edit. Items the user does not mention stay open and unsaved.
+`reject` → change its entry to `rejected`, with the user's reason. A picked item brings the items it needs. When it needs an item the user rejected, ask which of the two they want, and wait before any edit. Items the user does not mention stay `open` in the decisions file. For a picked known item, work out the full fix from its entry and the current code.
 
 Run the gate once before any edit, so failures that were already there are known. Then, one picked item at a time, in the order the judge gave:
 
@@ -100,18 +111,22 @@ Then start one fresh **checker** agent: the REVIEWER.md path, the order `design 
 
 This is the only re-check; the run ends here.
 
-Add each fix that stayed to the decisions file. Then refresh the entries that were live before the fixes: where a fix changed an entry's `code` lines and the decision still applies, copy the lines again from the file as it is now, so the rejected item or tie stays settled. Leave everything uncommitted.
+For each fix that stayed, change its entry to `fixed`. An undone item stays `open`, with the reason in `why`. Delete an `open` or `bug` entry that a fix also solved. Then refresh the entries that were live before the fixes: where a fix changed an entry's `code` lines and the decision still applies, copy the lines again from the file as it is now, so the entry stays live. Leave everything uncommitted.
 
-Done when every picked item is fixed or undone. Tell the user: which are fixed, which are undone and why, which items the checker found again but were not picked, and the gate result.
+Done when every picked item is fixed or undone. Tell the user: which are fixed, which are undone and why, which items the checker found again but were not picked, and the gate result. End with the done line; when `Fix` items are still open, say how many, and that they are saved.
 
 ## Decisions file format
 
 ```
 ## 2026-01-31 · src/billing/invoice.ts · buildInvoice
-- status: rejected            (fixed | rejected | tie)
+- status: rejected            (fixed | rejected | tie | open | bug | dropped)
+- level: Optional             (only for open: Fix | Optional)
 - about: split into two functions (SOLID: S)
 - why: the user wants the whole flow in one place
+- fix: move the email text to `invoiceEmail`   (only for open)
 - code: `const total = sumLines(lines) + tax;`
 ```
 
-`code` is 1–3 lines copied from the file as it is now, chosen because the decision depends on them. They decide whether the entry is still live (test 4 in JUDGE.md). For a `fixed` entry, copy the lines after the fix.
+`code` is 1–3 lines copied from the file as it is now, chosen because the decision depends on them. For a `fixed` entry, copy the lines after the fix.
+
+For `open` and `bug`, `why` is the harm. For `dropped`, it is the reason the judge gave. One problem has one entry: when its status changes, edit that entry. An entry that is no longer live is history; a new finding there gets a new entry.

@@ -33,7 +33,7 @@ A function past ~20 lines always gets a closer look for a hidden second job. The
 
 ## The bar
 
-A finding names all three: the **rule** (or the general problem in plain words), the **exact line**, and the **harm**: who gets hurt, on what future change or misreading. Two jobs in one place and a real SOLID break meet the bar. Taste, "could be nicer", and needs that may come one day are below it. So is length alone, even past the hard limit in `clean-code`, unless the repo's own standards set a limit. Tooling (linter, formatter, types) covers its own rules.
+A finding names all three: the **rule** (or the general problem in plain words), the **exact line**, and the **harm**: who gets hurt, and when: today, on a normal change, or only after a mistake or misreading. All three may be reported; the judge sets the level. Two jobs in one place and a real SOLID break meet the bar. Taste, "could be nicer", and features nobody has asked for yet are below it. So is length alone, even past the hard limit in `clean-code`, unless the repo's own standards set a limit. Tooling (linter, formatter, types) covers its own rules.
 
 Zero findings is a good result.
 
