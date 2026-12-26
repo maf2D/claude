@@ -53,16 +53,17 @@ Done when every finding is accounted for as an item, known, merged, dropped or a
 
 First collect the **known** entries: every live `open` or `bug` entry for the target's files that was in the decisions file before this run, also when no reviewer found it again.
 
-Then save this run to the decisions file (format below), before the user answers, since they may never answer: new items as `open`, new possible bugs as `bug`, ties as `tie`, and the dropped findings the judge marked `save` as `dropped`.
+Then save this run to the decisions file (format below), before the user answers, since they may never answer: new items as `open`, new possible bugs as `bug` with the level from the judge, `Common` or `Rare`, ties as `tie`, and the dropped findings the judge marked `save` as `dropped`.
 
 Then print the result, in this order. Leave out empty parts.
 
 1. **Verdict.** No `Fix` item, new or known → `OK: <n> files checked, nothing that must be fixed.` Else → `<n> files checked, <n> to fix.`
 2. **Fix**: the new `Fix` items, worst first, in the item format below.
 3. **Optional**: the new `Optional` items, in the same format. Say that the code is fine without them.
-4. **Possible bugs**: the new ones, one line each: file, line, what goes wrong.
-5. **Already known**: one line per known entry: file, level or `bug`, what it is about.
-6. **Left out**: files not checked, and why.
+4. **Possible bugs**: the new `Common` ones, one line each: file, line, what the user does, what goes wrong.
+5. **Already known**: one line per known `open` entry and known `Common` bug: file, level or `bug`, what it is about.
+6. **Rare bugs**: only the count of live `Rare` bugs for the target's files, new and known: `<n> rare bugs saved in <decisions file path>.`
+7. **Left out**: files not checked, and why.
 
 Number the items in one row through Fix, Optional and the known `open` entries, so each can be picked by number. Bugs have no number: they change behaviour, so they are a separate task.
 
@@ -109,6 +110,8 @@ Then start one fresh **checker** agent: the REVIEWER.md path, the order `design 
 - Any other finding that passes every test in section 2 of [JUDGE.md](JUDGE.md), the decisions file included → repair once, run the gate, and send the repair to the same checker.
 - Still a problem → from the save point taken before that item, restore the files of that item and of every later item, and record it as undone. Then apply the later items that stay again, in order, with their repairs, and run the gate after each.
 
+Possible bugs from the checker → sort and save them by section 5 of [JUDGE.md](JUDGE.md); show the new `Common` ones, count the `Rare` ones.
+
 This is the only re-check; the run ends here.
 
 For each fix that stayed, change its entry to `fixed`. An undone item stays `open`, with the reason in `why`. Delete an `open` or `bug` entry that a fix also solved. Then refresh the entries that were live before the fixes: where a fix changed an entry's `code` lines and the decision still applies, copy the lines again from the file as it is now, so the entry stays live. Leave everything uncommitted.
@@ -120,7 +123,7 @@ Done when every picked item is fixed or undone. Tell the user: which are fixed, 
 ```
 ## 2026-01-31 · src/billing/invoice.ts · buildInvoice
 - status: rejected            (fixed | rejected | tie | open | bug | dropped)
-- level: Optional             (only for open: Fix | Optional)
+- level: Optional             (open: Fix | Optional; bug: Common | Rare)
 - about: split into two functions (SOLID: S)
 - why: the user wants the whole flow in one place
 - fix: move the email text to `invoiceEmail`   (only for open)

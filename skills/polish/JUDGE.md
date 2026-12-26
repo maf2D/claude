@@ -50,13 +50,18 @@ Picture the code with all kept fixes applied and run the reversal test once more
 
 ## 5. Possible bugs
 
-Open the code of each one. Merge those with one cause. A repeat of a live `bug` or `open` entry is known; a repeat of a live `rejected` or `dropped` one is dropped. Keep the others that can really happen.
+Open the code of each one. Merge those with one cause. A repeat of a live `bug` or `open` entry is known; a repeat of a live `rejected` or `dropped` one is dropped. Keep the others that can really happen, and give each one a level:
+
+- **Common**: it happens in normal use: an everyday action, in a setup many users have. Name that action. A bug that loses the user's data or opens a security hole is always `Common`.
+- **Rare**: it needs an unusual name, setup, command or timing.
+
+Not sure → `Rare`. The user sees `Common` bugs; `Rare` ones are saved and only counted.
 
 ## Reply
 
 1. **Items**, `Fix` before `Optional`, worst harm first: `file:line`, short title, level, rule, harm in one line, short real `before` code, `after` code, the full fix (every file and caller it touches), `needs`, 1–3 exact lines of the code the item depends on, and the apply order at the end.
 2. **Ties**: file, function, what the finding was, which rules fight, and 1–3 exact lines of the code the decision depends on.
-3. **Possible bugs**: one line each, with 1–3 exact lines of the code it depends on.
+3. **Possible bugs**: one line each, with the level, the action that causes it, and 1–3 exact lines of the code it depends on.
 4. **Known**: one line each, with the entry it repeats.
 5. **Dropped**: one line each, with the test it failed. Mark it `save`, with 1–3 exact code lines, when it failed "Real" or "The bar", or is a bug that cannot happen. The others stay unmarked: "In scope" can change with the next target, and "Not settled" has its entry already.
 
