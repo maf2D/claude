@@ -1,6 +1,8 @@
 # Plan comment template
 
-The first line is the marker; keep it exact. Fill every section. Mermaid and TypeScript blocks render on GitHub.
+The first line is the marker; keep it exact. Fill every section.
+
+In the section 3 diagram, every word is a full name, because the user reads the raw source: the node id is the class name (`DomainServiceFindProjectByHost` for a method), and the label holds the class name, then `(interface)`, `(existing)` or `(NEW PATTERN)`, then the owner actor's full name.
 
 ````markdown
 <!-- issue-plan -->
@@ -25,7 +27,7 @@ type PayType = Hourly | Salaried;
 
 ### 3. Model
 
-Interfaces and the classes behind them. Every word is a full name, because the user reads the raw source: the node id is the class name (`DomainServiceFindProjectByHost` for a method), and the label holds the class name, then `(interface)`, `(existing)` or `(NEW PATTERN)`, then the owner actor's full name.
+Interfaces and the classes behind them.
 
 ```mermaid
 flowchart LR
@@ -54,7 +56,6 @@ class AddHourlyEmployeeUseCase implements UseCase<AddHourlyEmployeeRequest> {}
 
 ### 6. Test seams
 
-Interfaces a test replaces with a fake.
-
-- `EmployeeRepo`
+- **Test at**: `AddHourlyEmployeeUseCase`
+- **Fake**: `EmployeeRepo`
 ````

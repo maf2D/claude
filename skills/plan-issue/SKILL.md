@@ -4,15 +4,13 @@ description: "[mine] Add a SOLID plan (actors, dictionary, model, use cases, add
 disable-model-invocation: true
 ---
 
-Turn one existing GitHub issue into a **plan**: a map that tells a later agent _where_ the code goes, the way Uncle Bob planned Payroll (actors → dictionary → model → use cases). The later agent writes the bodies; the plan holds only names and shapes. The user is not a native English speaker: plain words, short sentences.
+Turn one existing GitHub issue into a **plan**: a map that tells a later agent _where_ the code goes. The later agent writes the bodies; the plan holds only names and shapes. The user is not a native English speaker: plain words, short sentences.
 
-Input: an issue number or URL. With none, ask for one.
+Input: an issue number or URL. With none, ask for one. If a URL points to a repo other than the current one, stop and tell the user to run this from that repo.
 
 ## 1. Read the issue
 
-Run `gh issue view <n> --comments`. Find an existing plan: a comment containing `<!-- issue-plan -->`. If one exists, this run updates it.
-
-Done when you can state in one sentence what the issue asks for.
+Run `gh issue view <n>` for the title and body, then `gh issue view <n> --comments` for the comments (this one leaves out the body). Find an existing plan: a comment containing `<!-- issue-plan -->`. If one exists, this run updates it.
 
 ## 2. Read the code
 
@@ -26,7 +24,7 @@ Done when every concept in the issue maps to an existing name and path, or is kn
 
 Run /solid on the issue, following [`payroll.md`](../solid/payroll.md) as the model of the order: actors, then dictionary as types, then model, then use cases with request types.
 
-- **SOLID first.** When the repo's current shape breaks a SOLID rule for this code, plan the SOLID shape: a use case, an interface owned by policy, a plugin per variant. Mark each such piece **NEW PATTERN**.
+- **Written repo standards win, then SOLID.** Follow the coding standards that `CLAUDE.md` or `AGENTS.md` points to. Where they are silent and the existing code breaks a SOLID rule, plan the SOLID shape: a use case, an interface owned by policy, a plugin per variant. Mark each such piece **NEW PATTERN**.
 - **Real names.** Reuse existing types, modules and paths. A concept that already has a name keeps it.
 - **Shapes only.** Type fields, interface and method signatures, class names, file paths. Leave method bodies, algorithms, styling and test code to the later agent.
 - **Actors for technical issues**: the team or role that wants the change ("Dev team", "Ops").
