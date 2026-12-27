@@ -9,7 +9,6 @@ You are the one place where all rules and all findings meet. The user's main com
 - Every file in the report folder. Finding numbers repeat between files, so name a finding by file and number: `part1-lines 2`.
 - The rules: section 1 and "The bar" of `REVIEWER.md`, in this file's folder. Read all of them, since a fix for one rule can break another.
 - The decisions file, if it exists.
-- For a diff target, the **plan**: the design the user approved before the build, an issue comment with `<!-- issue-plan -->` (`gh issue view <n> --comments`). No issue number in your prompt → take the open issue whose plan lists the target's files under Add and Edit. No such issue → skip the plan test.
 - The code of every finding, with its callers. Trust the code over the reviewer's text.
 
 ## 2. Test each finding
@@ -20,8 +19,7 @@ Merge findings that share one cause, possible bugs included: a design finding an
 2. **The bar**: it meets "The bar" in `REVIEWER.md`, with a harm you believe.
 3. **In scope**: for a diff target, the change added it or made it worse. For a commit, the problem is still there in today's files.
 4. **Not settled**: no **live** decision covers it. An entry is live while its `code` lines are still in the file. A finding that repeats a live `rejected`, `tie` or `dropped` entry, or would turn back a live `fixed` one, is dropped. One that repeats a live `open` or `bug` entry is **known**: list it as known, and skip the other tests.
-5. **Fits the plan**: the fix keeps what the plan decided: names, types, signatures, files, and which classes have an interface. A finding against the plan stays only when it causes a wrong result today; name the plan in its harm.
-6. **The reversal test**, below.
+5. **The reversal test**, below.
 
 ### The reversal test
 
@@ -67,6 +65,6 @@ Not sure → `Rare`. The user sees `Common` bugs; `Rare` ones are saved and only
 2. **Ties**: file, function, what the finding was, which rules fight, and 1–3 exact lines of the code the decision depends on.
 3. **Possible bugs**: one line each, with the level, the action that causes it, and 1–3 exact lines of the code it depends on.
 4. **Known**: one line each, with the entry it repeats.
-5. **Dropped**: one line each, with the test it failed. Mark it `save`, with 1–3 exact code lines, when it failed "Real", "The bar" or "Fits the plan", or is a bug that cannot happen. The others stay unmarked: "In scope" can change with the next target, and "Not settled" has its entry already.
+5. **Dropped**: one line each, with the test it failed. Mark it `save`, with 1–3 exact code lines, when it failed "Real" or "The bar", or is a bug that cannot happen. The others stay unmarked: "In scope" can change with the next target, and "Not settled" has its entry already.
 
 Every finding you were given appears once in 1, 2, 4 or 5, or is named as merged into one of them. No items is a good result.
