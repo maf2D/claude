@@ -45,7 +45,7 @@ Done when every reviewer has written its report file and returned a coverage tab
 
 No findings and no possible bugs from any reviewer → step 4.
 
-Else start one `general-purpose` agent, `model` unset. Its prompt holds: the absolute path of [JUDGE.md](JUDGE.md) with "read it and follow it", the repo path, the target, the decisions file path, and the path of the report folder. One judge sees all of them together; that is what stops one fix from fighting another.
+Else start one `general-purpose` agent, `model` unset. Its prompt holds: the absolute path of [JUDGE.md](JUDGE.md) with "read it and follow it", the repo path, the target, the decisions file path, the path of the report folder, and the issue number, if the user, this chat or the branch name gives one. One judge sees all of them together; that is what stops one fix from fighting another.
 
 Done when every finding is accounted for as an item, known, merged, dropped or a tie, and every possible bug as kept, known, merged or dropped.
 
