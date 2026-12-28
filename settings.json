@@ -18,7 +18,6 @@
       "AskUserQuestion"
     ]
   },
-  "model": "claude-opus-5-5",
   "disableClaudeAiConnectors": true,
   "disableBundledSkills": true,
   "hooks": {
